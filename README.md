@@ -29,6 +29,8 @@ Birbirinden bağımsız çalışan servisler Render üzerinde barındırılır; 
                                        └──────────────────┘ └──────────────┘
 ```
 
+![Sistem mimarisi](docs/mimari.png)
+
 | Servis | Klasör | Teknoloji | Görevi |
 |---|---|---|---|
 | API Gateway | `api-gateway/` | Node.js, Express, Axios, Multer | Mobil uygulamanın tek giriş noktası; istekleri ilgili servise yönlendirir |
@@ -45,6 +47,16 @@ Birbirinden bağımsız çalışan servisler Render üzerinde barındırılır; 
   - Eğitim: `reporting-service/train_lstm.py`
   - Değerlendirme: `reporting-service/lstm_degerlendir.py`
   - Model dosyaları: `lstm_model.pt`, `scaler.pkl`
+![CNN ve LSTM entegrasyon akışı](docs/hibrit-akis.png)
+
+**Canlı sistemden örnek:** pizza yerel modelle (güven %99,45), magnolia tatlısı Gemini ile (güven %60,50) tanınmıştır.
+
+![Render servis kayıtları](docs/render-kayitlari.png)
+
+**LSTM modelinin test verisindeki tahminleri:**
+
+![LSTM tahmin grafiği](docs/lstm-tahmin.png)
+
 - **Doz formülü:** `Doz = Karb / ICR + max(0, (Tahmin − 120) / ISF)` (varsayılan ICR = 15, ISF = 50)
 
 ## API Uç Noktaları (API Gateway)
@@ -63,6 +75,10 @@ Birbirinden bağımsız çalışan servisler Render üzerinde barındırılır; 
 | `/gecmis` | GET | Raporlama | Geçmiş kayıtlar |
 | `/api/sik-tuketilenler` | GET | Raporlama | En sık tüketilen 5 besin |
 | `/insulin-tahmini` | POST | Raporlama → LSTM | Kan şekeri tahmini ve doz önerisi |
+
+## Veri Tabanı
+
+![Veri tabanı ilişkisel diyagramı](docs/veritabani.png)
 
 ## Güvenlik
 
